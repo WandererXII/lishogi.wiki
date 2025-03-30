@@ -30,13 +30,11 @@ You probably won't need these:
 
 ## Frontend
 
-First run `pnpm install`. Then simply run `pnpm build:ui`. This builds everything. After that you probably want run just `pnpm build:js` to build js files, `pnpm build:css` to build css files. You can find other commands in `package.json` scripts like for building translations, pieces or vendor scripts.
-
-For building `js` and `css`, you can also use the watch flag to have it watch for changes and auto rebuild - `pnpm build:js --watch` or `pnpm build:css --watch`.
+First run `pnpm install`, after that simply run `pnpm ui:build`. This builds everything. If you also want to watch for changes and rebuild as is necessary you can run `pnpm ui:build:watch`.
 
 ## Backend
 
-Start the sbt console with `./lila.sh`. After the initial load, type `compile`, this will take several minutes for the first time. After it's done make sure `mongodb` and `redis` is running, then type `run`. Go to `http://localhost:9663/`, you will have to wait another minute before you get the first response. if everything went well you should now have lishogi dev version running locally.
+Start the sbt console with `./lila.sh`. After the initial load, type `compile`, this will take several minutes for the first time. After it's done make sure `mongodb` and `redis` is running, then type `run` into the sbt console. Go to `http://localhost:9663/`, you will have to wait another minute before you get the first response. if everything went well you should now have lishogi dev version running locally.
 
 ## Websockets
 
@@ -47,7 +45,8 @@ See that red popup saying _reconnecting_, you will probably also need websockets
 ### Before PR
 
 Please make sure your changes are properly formatted. Use `scalafmtAll` inside sbt console for scala code changes, `scalafmtSbt` for changes to sbt build.
-After changes to the frontend code please rune `pnpm format:fix`, then run `pnpm lint` to list issues found by linters and `pnpm lint:fix` to fix them.
+After changes to the frontend code please run `pnpm ui:format:fix`, then run `pnpm ui:lint` to list issues found by linters and `pnpm ui:lint:fix` to fix them, some of the issues might have to be fixed manually, so make sure to run `pnpm ui:lint` again.
+Also don't forget to run type-checking: `pnpm run ui:type-check`.
 
 
 ### VScode
